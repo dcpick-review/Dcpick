@@ -188,15 +188,17 @@ button { font-family: inherit; }
 }
 
 .hero__title {
-  font-size: clamp(28px, 4.6vw, 43px);
+  font-size: clamp(26px, 4.4vw, 42px);
   font-weight: 800; letter-spacing: -.045em; line-height: 1.28;
-  margin: 0 auto 16px; max-width: 16em; color: #14182a;
+  margin: 0 auto 16px; max-width: 20em; color: #14182a;
+  text-wrap: balance;
 }
 .hero__title em { font-style: normal; color: var(--blue); }
 
 .hero__sub {
-  margin: 0 auto 30px; max-width: 34em;
+  margin: 0 auto 30px; max-width: 38em;
   font-size: 15.5px; line-height: 1.75; color: #5b6270;
+  text-wrap: balance;
 }
 
 .hero__search {

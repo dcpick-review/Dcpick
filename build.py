@@ -938,7 +938,7 @@ def build_home(site: dict, posts: list[dict]) -> str:
     rel = rel_prefix(out_path)
     hero = site.get("hero") or {}
     badge = hero.get("badge") or "디시픽 · 커뮤니티 추천템 저장소"
-    h1 = hero.get("title_html") or "디시픽 — 커뮤니티 <em>찐 추천템</em>만 정리했습니다"
+    h1 = hero.get("title_html") or "디시픽 — 커뮤니티<br><em>찐 추천템</em>만 정리했습니다"
     sub = hero.get("subtitle") or site.get("description", "")
     cards = "\n".join(post_card(p, rel) for p in posts)
     total = len(posts)
