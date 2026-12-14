@@ -281,7 +281,57 @@ TOC_DEFAULT_TITLE = {
 }
 
 
-TOC_MAX_ITEMS = 5
+# 목차는 글 구조와 상관없이 늘 같은 4항목으로 고정한다.
+TOC_FIXED_ITEMS = (
+    ("check", "고르기 전 필수 체크사항"),
+    ("products", "제품 추천"),
+    ("faq", "자주 묻는 질문"),
+    ("summary", "한눈에 정리"),
+)
+
+# 글마다 실제 소제목이 달라서, 4항목이 가리킬 섹션을 제목 앞부분으로 찾는다.
+TOC_SECTION_HINTS = {
+    "desk-1400-vs-1600": {"check": "1400이 맞는 경우", "products": "일반책상 — 입문"},
+    "monitor-arm-guide": {"check": "사기 전 체크리스트", "products": "2만 원대"},
+    "humidifier-buying-checklist": {"check": "1. 네 가지 방식", "products": "원룸·자취 가성비"},
+    "chicken-breast-best3": {"check": "한눈에 — 브랜드별", "products": "BEST 1"},
+    "qcy-earbuds-best3": {"check": "한눈에 비교", "products": "BEST 1"},
+}
+
+# 등록되지 않은 글이 들어와도 목차가 비지 않도록 쓰는 낱말 추측
+TOC_CHECK_WORDS = ("체크", "고르", "사기 전", "구매 기준", "맞는 경우", "비교", "방식", "성격")
+TOC_PRODUCT_WORDS = ("BEST", "추천", "원룸", "만 원대", "입문", "가성비", "복합식")
+
+
+def pick_toc_items(post: dict) -> list[dict]:
+    """글 구조와 상관없이 목차 4항목과 이동할 섹션 id 를 짝지어 돌려준다."""
+    sections = post.get("_toc") or []
+    hints = TOC_SECTION_HINTS.get(post["slug"], {})
+    used: set[str] = set()
+    items: list[dict] = []
+    for key, label in TOC_FIXED_ITEMS:
+        sec = None
+        if key in ("faq", "summary"):
+            sec = next((s for s in sections if s["type"] == key), None)
+        else:
+            want = hints.get(key)
+            if want:
+                sec = next((s for s in sections if want in s["title"]), None)
+            if sec is None:
+                words = TOC_CHECK_WORDS if key == "check" else TOC_PRODUCT_WORDS
+                sec = next(
+                    (
+                        s
+                        for s in sections
+                        if s["type"] == "h2" and any(w in s["title"] for w in words)
+                    ),
+                    None,
+                )
+        if sec is None or sec["id"] in used:
+            continue
+        used.add(sec["id"])
+        items.append({"id": sec["id"], "title": label})
+    return items
 
 def prepare_toc(post: dict) -> None:
     """h2 성격의 블록에 id 를 붙이고 목차 항목을 모읍니다."""
@@ -298,7 +348,7 @@ def prepare_toc(post: dict) -> None:
             n += 1
             block["_id"] = f"sec-{n}"
             title = block.get("title") or (block.get("text") if btype == "h2" else TOC_DEFAULT_TITLE.get(btype, ""))
-            toc.append({"id": block["_id"], "title": str(title)})
+            toc.append({"id": block["_id"], "title": str(title), "type": btype})
     post["_toc"] = toc
 
 
@@ -1077,8 +1127,16 @@ def build_post(site: dict, post: dict, posts: list[dict]) -> str:
     ctx = {"rel": rel, "post": post, "site": site}
 
     toc_html = ""
-    if post["_toc"]:
-        items = "".join(f'<li><a href="#{t["id"]}">{esc(t["title"])}</a></li>' for t in post["_toc"][:TOC_MAX_ITEMS])
+    toc_items = pick_toc_items(post)
+    if toc_items:
+        items = "".join(
+            f'<li><a class="toc__link" href="#{t["id"]}">'
+            f'<span class="toc__num" aria-hidden="true">{i}</span>'
+            f'<span class="toc__label">{esc(t["title"])}</span>'
+            f'<span class="toc__arrow" aria-hidden="true">›</span>'
+            f'</a></li>'
+            for i, t in enumerate(toc_items, 1)
+        )
         toc_html = f"""<nav class="toc" aria-label="목차">
   <p class="toc__title">목차</p>
   <p class="toc__hint">원하는 항목을 누르면 해당 구간으로 바로 이동합니다</p>
