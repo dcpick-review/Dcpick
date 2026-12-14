@@ -25,6 +25,10 @@
     return (text || "").toLowerCase().replace(/\s+/g, " ").trim();
   }
 
+  function prefersReduced() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
   /* ------------------------------------------------------ 목록 필터·검색 */
   var list = document.querySelector("[data-list]");
   var bar = document.querySelector("[data-filterbar]");
@@ -200,7 +204,13 @@
             if (setListQuery) setListQuery(raw);
             var target = document.getElementById("list");
             closeHero();
-            if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (target && target.scrollIntoView) {
+              try {
+                target.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
+              } catch (err) {
+                target.scrollIntoView();
+              }
+            }
           });
           foot.appendChild(more);
           heroPanel.appendChild(foot);
@@ -249,15 +259,16 @@
   if (toc) {
     var HEAD_GAP = 16;
 
-    function reduceMotion() {
-      return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    }
-
     function scrollToTarget(target, animate) {
       var headH = header ? header.getBoundingClientRect().height : 0;
       var top = target.getBoundingClientRect().top + window.pageYOffset - headH - HEAD_GAP;
       if (top < 0) top = 0;
-      window.scrollTo({ top: top, behavior: animate && !reduceMotion() ? "smooth" : "auto" });
+      var smooth = animate && !prefersReduced() && "scrollBehavior" in document.documentElement.style;
+      try {
+        window.scrollTo(smooth ? { top: top, behavior: "smooth" } : { top: top });
+      } catch (err) {
+        window.scrollTo(0, top);
+      }
     }
 
     toc.addEventListener("click", function (e) {
