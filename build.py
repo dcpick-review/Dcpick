@@ -1079,6 +1079,7 @@ def build_post(site: dict, post: dict, posts: list[dict]) -> str:
         items = "".join(f'<li><a href="#{t["id"]}">{esc(t["title"])}</a></li>' for t in post["_toc"])
         toc_html = f"""<nav class="toc" aria-label="목차">
   <p class="toc__title">목차</p>
+  <p class="toc__hint">원하는 항목을 누르면 해당 구간으로 바로 이동합니다</p>
   <ol class="toc__list">{items}</ol>
 </nav>"""
 
