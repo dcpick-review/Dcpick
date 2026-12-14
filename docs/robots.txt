@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /assets/images/private/
 
-Sitemap: https://dcpick-review.github.io/dcpick/sitemap.xml
+Sitemap: https://dcpick-review.github.io/Dcpick/sitemap.xml
