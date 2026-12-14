@@ -413,7 +413,7 @@ def render_product(block: dict, ctx: dict) -> str:
 
     cta = block.get("cta") or {}
     url = cta.get("url") or block.get("url") or ""
-    label = cta.get("label") or "쿠팡에서 최저가 확인하기"
+    label = cta.get("label") or "🔥 지금 쿠팡 실시간 할인가·후기 보기"
     if url and "REPLACE_ME" in url:
         warn(f"{ctx['post']['_file']}: '{name}' CTA 주소가 아직 자리표시자입니다")
     parts.append('<div class="product__cta">' + cta_button(url, label, rel) + "</div>")
@@ -541,6 +541,60 @@ def render_targets(block: dict, ctx: dict) -> str:
     )
 
 
+def render_quickpick(block: dict, ctx: dict) -> str:
+    """상단 30초 요약 + 1픽 바로가기 카드."""
+    rel = ctx["rel"]
+    title = block.get("title") or "30초 요약 — 결론부터"
+    badge = block.get("badge") or "바쁜 사람 30초 요약"
+    out = ['<section class="quickpick">']
+    out.append(f'<p class="quickpick__badge">{esc(badge)}</p>')
+    out.append(f'<h2 class="quickpick__title">{inline(str(title), rel)}</h2>')
+    if block.get("intro"):
+        out.append(f'<p class="quickpick__intro">{inline(str(block["intro"]), rel)}</p>')
+    items = block.get("items") or []
+    if items:
+        lis = []
+        for item in items:
+            if isinstance(item, dict):
+                lab = item.get("label")
+                txt = item.get("text", "")
+                lis.append(
+                    "<li>"
+                    + (f'<strong>{inline(str(lab), rel)}</strong>' if lab else "")
+                    + f'<span>{inline(str(txt), rel)}</span></li>'
+                )
+            else:
+                lis.append(f"<li><span>{inline(str(item), rel)}</span></li>")
+        out.append(f'<ul class="quickpick__list">{"".join(lis)}</ul>')
+    pick = block.get("pick") or {}
+    if pick:
+        out.append('<div class="quickpick__pick">')
+        out.append('<p class="quickpick__picklabel">이 글의 1픽</p>')
+        out.append(f'<p class="quickpick__pickname">{inline(str(pick.get("name", "")), rel)}</p>')
+        meta = []
+        if pick.get("price"):
+            meta.append(f'<span class="quickpick__price">{esc(pick["price"])}</span>')
+        if pick.get("reason"):
+            meta.append(f'<span>{inline(str(pick["reason"]), rel)}</span>')
+        if meta:
+            out.append('<p class="quickpick__pickmeta">' + " · ".join(meta) + "</p>")
+        if pick.get("url"):
+            out.append(
+                '<div class="quickpick__cta">'
+                + cta_button(
+                    str(pick["url"]),
+                    str(pick.get("label") or "이 제품 가격 보기"),
+                    rel,
+                )
+                + "</div>"
+            )
+        out.append("</div>")
+    if block.get("note"):
+        out.append(f'<p class="quickpick__note">{esc(block["note"])}</p>')
+    out.append("</section>")
+    return "".join(out)
+
+
 def render_blocks(post: dict, ctx: dict) -> str:
     rel = ctx["rel"]
     out: list[str] = []
@@ -582,6 +636,8 @@ def render_blocks(post: dict, ctx: dict) -> str:
             )
         elif btype == "quote":
             out.append(render_quote_block(block))
+        elif btype == "quickpick":
+            continue  # 목차 위에서 따로 렌더링합니다(build_post)
         elif btype == "reactions":
             out.append(render_reactions(block, ctx))
         elif btype == "product":
@@ -614,7 +670,7 @@ def render_blocks(post: dict, ctx: dict) -> str:
                     rows.append(f'<div class="summary__group"><p class="summary__label">{esc(group.get("label", ""))}</p><ul>{lis}</ul></div>')
                 out.append(f'<section class="summary" id="{block.get("_id", "")}"><h2>{esc(title)}</h2>{"".join(rows)}</section>')
         elif btype == "cta":
-            label = block.get("label") or "쿠팡에서 최저가 확인하기"
+            label = block.get("label") or "⚡ 로켓배송 가격·재고 확인하기"
             text = block.get("text") or ""
             sub = block.get("sub") or "가격은 수시로 바뀌니 링크에서 확인하세요"
             out.append(
@@ -1022,6 +1078,14 @@ def build_post(site: dict, post: dict, posts: list[dict]) -> str:
 </nav>"""
 
     content = render_blocks(post, ctx)
+
+    # 상단 30초 요약·1픽 카드는 목차보다 위에 둔다
+    quickpick_html = ""
+    for block in post["blocks"]:
+        if isinstance(block, dict) and block.get("type") == "quickpick":
+            quickpick_html = render_quickpick(block, ctx)
+            break
+
     disclosure = esc(site["partner"]["disclosure"])
 
     tags_html = ""
@@ -1063,6 +1127,7 @@ def build_post(site: dict, post: dict, posts: list[dict]) -> str:
       <p class="post__disclosure">{disclosure}</p>
     </header>
 
+    {quickpick_html}
     {toc_html}
 
     <div class="post__body">

@@ -5,7 +5,7 @@
     <link>https://dcpick-review.github.io/Dcpick/</link>
     <description>디시인사이드 갤러리와 커뮤니티에 올라온 실사용 후기를 읽고, 살 만한 물건만 골라 정리하는 구매 가이드. 광고 글은 빼고 실제 사용자 말만 남겼습니다.</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:34:29 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:40:52 +0900</lastBuildDate>
     <atom:link href="https://dcpick-review.github.io/Dcpick/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>디시 헬스갤 추천 닭가슴살 BEST 3 — 잇메이트·바디나인·인생닭 비교</title>
@@ -38,6 +38,14 @@
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
       <category>가전·IT</category>
       <description>모니터암은 &#x27;인치 지원&#x27;만 보고 사면 실패한다. 베사홀·모니터 무게·책상 두께·설치 개수까지 확인 순서와, 2만 원대·3만 원대 실제 제품 비교.</description>
+    </item>
+    <item>
+      <title>QCY 이어폰 추천 BEST 3 — T13 ANC vs 멜로버즈 HT05 vs HT08, 뭐가 다른가</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/qcy-earbuds-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/qcy-earbuds-best3/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+      <category>가전·IT</category>
+      <description>QCY는 모델명이 헷갈린다. T13 ANC·HT05·HT08은 노이즈캔슬링 세기와 코덱, 배터리에서 갈린다. 2만 원대부터 4만 원대까지 뭘 골라야 하는지 표로 정리.</description>
     </item>
   </channel>
 </rss>
