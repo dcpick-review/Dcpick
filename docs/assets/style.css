@@ -380,15 +380,18 @@ button { font-family: inherit; }
   display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
   font-size: 12.5px; color: var(--muted-2); margin-bottom: 14px;
 }
-.breadcrumb a { color: var(--muted); }
+.breadcrumb a { color: #5b6270; }
 .breadcrumb a:hover { color: var(--navy); }
 .breadcrumb__current {
   color: #4a5160; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
+/* 글·카테고리 페이지는 옅은 회색 바탕 위에 흰 카드 */
+body.is-post, body.is-category, body.is-page { background: var(--soft); }
+
 .post {
   background: #fff; border: 1px solid var(--line); border-radius: 20px;
-  padding: 44px 52px 40px; box-shadow: var(--shadow-sm);
+  padding: 44px 52px 40px; box-shadow: var(--shadow);
 }
 
 .post__head { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
@@ -434,10 +437,10 @@ button { font-family: inherit; }
   margin: 0 0 10px; font-size: 11.5px; font-weight: 800;
   letter-spacing: .12em; text-transform: uppercase; color: var(--navy);
 }
-.toc__list { margin: 0; padding-left: 1.35em; font-size: 14px; color: #4a5160; }
+.toc__list { margin: 0; padding-left: 1.35em; font-size: 14px; color: #3d4453; }
 .toc__list li { margin: 5px 0; line-height: 1.6; }
-.toc__list li::marker { color: #b9bfcc; font-weight: 700; font-size: 12px; }
-.toc__list a { color: #4a5160; }
+.toc__list li::marker { color: #9aa3b5; font-weight: 700; font-size: 12px; }
+.toc__list a { color: #3d4453; }
 .toc__list a:hover { color: var(--navy); }
 .toc__list a.is-current { color: var(--navy); font-weight: 700; text-decoration: none; }
 
