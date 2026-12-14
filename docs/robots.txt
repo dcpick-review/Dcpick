@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /assets/images/private/
+
+Sitemap: https://dcpick-review.github.io/dcpick/sitemap.xml
