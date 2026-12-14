@@ -925,7 +925,7 @@ def build_home(site: dict, posts: list[dict]) -> str:
     <p class="hero__sub">{esc(sub)}</p>
     <form class="hero__search" role="search" action="{home_href(rel)}" method="get">
       <label class="sr-only" for="q-hero">글 검색</label>
-      <input id="q-hero" type="search" name="q" placeholder="예: 무선청소기, 숏패딩, 가성비 이어폰" autocomplete="off">
+      <input id="q-hero" type="search" name="q" placeholder="예: 책상 1400, 모니터암, 가습기, 닭가슴살" autocomplete="off">
       <button type="submit" aria-label="검색">검색</button>
     </form>
     <p class="hero__hint">지금까지 정리한 글 <strong>{total}</strong>편 · 카테고리 {len(site["categories"])}개</p>
