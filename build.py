@@ -889,7 +889,9 @@ def post_card(post: dict, rel: str) -> str:
     search_blob = " ".join(
         [post["title"], post["summary"], cat["name"], " ".join(post["keywords"]), " ".join(post["tags"])]
     )
-    return f"""<a class="card" href="{rel}posts/{post["slug"]}/" data-cat="{esc(post["category"])}" data-search="{esc(search_blob)}">
+    thumb_attr = str(post["thumbnail"]) if post.get("thumbnail") else ""
+    thumb_url = esc(img_src(thumb_attr, rel)) if thumb_attr else ""
+    return f"""<a class="card" href="{rel}posts/{post["slug"]}/" data-cat="{esc(post["category"])}" data-search="{esc(search_blob)}" data-title="{esc(post["title"])}" data-summary="{esc(post["summary"])}" data-cat-name="{esc(cat["name"])}" data-emoji="{esc(post["emoji"])}" data-thumb="{thumb_url}">
   <span class="card__thumb card__thumb--{esc(post["category"])}">{thumb}</span>
   <span class="card__body">
     <span class="pill pill--{esc(post["category"])}">{esc(cat["name"])}</span>
@@ -935,8 +937,8 @@ def build_home(site: dict, posts: list[dict]) -> str:
     out_path = "index.html"
     rel = rel_prefix(out_path)
     hero = site.get("hero") or {}
-    badge = hero.get("badge") or "커뮤니티 여론 기반 구매 가이드"
-    h1 = hero.get("title_html") or "사기 전에, <em>갤 여론</em>부터 봤다"
+    badge = hero.get("badge") or "디시픽 · 커뮤니티 추천템 저장소"
+    h1 = hero.get("title_html") or "디시픽 — 커뮤니티 <em>찐 추천템</em>만 정리했습니다"
     sub = hero.get("subtitle") or site.get("description", "")
     cards = "\n".join(post_card(p, rel) for p in posts)
     total = len(posts)
@@ -967,8 +969,8 @@ def build_home(site: dict, posts: list[dict]) -> str:
         how_html = f"""<section class="section section--soft">
   <div class="wrap">
     <div class="section__head">
-      <h2>디시픽은 이렇게 고릅니다</h2>
-      <p>광고 글은 빼고, 실제로 써 본 사람 말만 남깁니다</p>
+      <h2>디시픽이 고르는 기준</h2>
+      <p>광고·협찬 글은 걷어내고, 실제 반응 좋은 제품만 남깁니다</p>
     </div>
     <ol class="how">{items}</ol>
   </div>
@@ -979,11 +981,14 @@ def build_home(site: dict, posts: list[dict]) -> str:
     <p class="hero__badge">{esc(badge)}</p>
     <h1 class="hero__title">{h1}</h1>
     <p class="hero__sub">{esc(sub)}</p>
-    <form class="hero__search" role="search" action="{home_href(rel)}" method="get">
-      <label class="sr-only" for="q-hero">글 검색</label>
-      <input id="q-hero" type="search" name="q" placeholder="예: 책상 1400, 모니터암, 가습기, 닭가슴살" autocomplete="off">
-      <button type="submit" aria-label="검색">검색</button>
-    </form>
+    <div class="hero__searchwrap">
+      <form class="hero__search" role="search" action="{home_href(rel)}" method="get" data-hero-form>
+        <label class="sr-only" for="q-hero">글 검색</label>
+        <input id="q-hero" type="search" name="q" placeholder="예: 책상 1400, 모니터암, 가습기, 닭가슴살" autocomplete="off" aria-controls="hero-results" aria-expanded="false" data-hero-input>
+        <button type="submit" aria-label="검색">검색</button>
+      </form>
+      <div class="heroresults" id="hero-results" data-hero-results role="region" aria-label="검색 결과" hidden></div>
+    </div>
     <p class="hero__hint">지금까지 정리한 글 <strong>{total}</strong>편 · 카테고리 {len(site["categories"])}개</p>
   </div>
 </div>
@@ -999,12 +1004,12 @@ def build_home(site: dict, posts: list[dict]) -> str:
   </div>
 </section>
 
-<section class="section section--list">
+<section class="section section--list" id="list">
   <div class="wrap">
     <div class="section__head section__head--row">
       <div>
         <h2>새로 올라온 글</h2>
-        <p>갤 여론 정리가 막 끝난 글</p>
+        <p>이번 주 새로 정리한 추천템</p>
       </div>
     </div>
     <div class="filterbar" data-filterbar>
@@ -1115,6 +1120,7 @@ def build_post(site: dict, post: dict, posts: list[dict]) -> str:
   </nav>
 
   <article class="post">
+    <p class="post__disclosure post__disclosure--top">{disclosure}</p>
     <header class="post__head">
       <a class="pill pill--{esc(post["category"])}" href="{rel}category/{cat["slug"]}/">{esc(cat["name"])}</a>
       <h1 class="post__title">{esc(post["title"])}</h1>
@@ -1124,7 +1130,6 @@ def build_post(site: dict, post: dict, posts: list[dict]) -> str:
       </div>
       {f'<p class="post__summary">{esc(post["summary"])}</p>' if post["summary"] else ''}
       {('<p class="demo-note"><strong>샘플 글</strong> — 제품·문구는 형식 예시입니다. 실제 발행 전에 확인한 정보로 바꿔 주세요.</p>' if post.get("demo") else '')}
-      <p class="post__disclosure">{disclosure}</p>
     </header>
 
     {quickpick_html}

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>디시픽 · dcpick — 커뮤니티 여론으로 고른 진짜 쓸 만한 것</title>
+  <title>디시픽 · dcpick — 커뮤니티 찐 추천템만 정리한 구매 가이드</title>
   <meta name="description" content="디시인사이드 갤러리와 커뮤니티에 올라온 실사용 후기를 읽고, 살 만한 물건만 골라 정리하는 구매 가이드. 광고 글은 빼고 실제 사용자 말만 남겼습니다.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <link rel="canonical" href="https://dcpick-review.github.io/Dcpick/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="디시픽">
-  <meta property="og:title" content="디시픽 · dcpick — 커뮤니티 여론으로 고른 진짜 쓸 만한 것">
+  <meta property="og:title" content="디시픽 · dcpick — 커뮤니티 찐 추천템만 정리한 구매 가이드">
   <meta property="og:description" content="디시인사이드 갤러리와 커뮤니티에 올라온 실사용 후기를 읽고, 살 만한 물건만 골라 정리하는 구매 가이드. 광고 글은 빼고 실제 사용자 말만 남겼습니다.">
   <meta property="og:url" content="https://dcpick-review.github.io/Dcpick/">
   <meta property="og:locale" content="ko_KR">
@@ -58,14 +58,17 @@
 <main id="main">
 <div class="hero">
   <div class="wrap hero__inner">
-    <p class="hero__badge">커뮤니티 여론 기반 구매 가이드</p>
-    <h1 class="hero__title">사기 전에, <em>갤 여론</em>부터 봤다</h1>
-    <p class="hero__sub">갤러리 글과 후기를 읽고, 진짜 살 만한 것만 가격대별로 정리합니다. 스펙표에 없는 설치 조건과 실사용 후기까지 한 번에.</p>
-    <form class="hero__search" role="search" action="./" method="get">
-      <label class="sr-only" for="q-hero">글 검색</label>
-      <input id="q-hero" type="search" name="q" placeholder="예: 책상 1400, 모니터암, 가습기, 닭가슴살" autocomplete="off">
-      <button type="submit" aria-label="검색">검색</button>
-    </form>
+    <p class="hero__badge">디시픽 · 커뮤니티 추천템 저장소</p>
+    <h1 class="hero__title">디시픽 — 커뮤니티 <em>찐 추천템</em>만 정리했습니다</h1>
+    <p class="hero__sub">광고 빼고 실제 반응 좋은 제품만 추렸습니다. 원하는 품목을 아래에서 바로 검색해 보세요.</p>
+    <div class="hero__searchwrap">
+      <form class="hero__search" role="search" action="./" method="get" data-hero-form>
+        <label class="sr-only" for="q-hero">글 검색</label>
+        <input id="q-hero" type="search" name="q" placeholder="예: 책상 1400, 모니터암, 가습기, 닭가슴살" autocomplete="off" aria-controls="hero-results" aria-expanded="false" data-hero-input>
+        <button type="submit" aria-label="검색">검색</button>
+      </form>
+      <div class="heroresults" id="hero-results" data-hero-results role="region" aria-label="검색 결과" hidden></div>
+    </div>
     <p class="hero__hint">지금까지 정리한 글 <strong>5</strong>편 · 카테고리 4개</p>
   </div>
 </div>
@@ -89,12 +92,12 @@
   </div>
 </section>
 
-<section class="section section--list">
+<section class="section section--list" id="list">
   <div class="wrap">
     <div class="section__head section__head--row">
       <div>
         <h2>새로 올라온 글</h2>
-        <p>갤 여론 정리가 막 끝난 글</p>
+        <p>이번 주 새로 정리한 추천템</p>
       </div>
     </div>
     <div class="filterbar" data-filterbar>
@@ -108,7 +111,7 @@
       </p>
     </div>
     <div class="grid" data-list>
-      <a class="card" href="posts/chicken-breast-best3/" data-cat="health" data-search="디시 헬스갤 추천 닭가슴살 BEST 3 — 잇메이트·바디나인·인생닭 비교 닭가슴살은 &#x27;제일 싼 것&#x27;과 &#x27;제일 맛있는 것&#x27;이 따로 있다. 브랜드별 식감·가성비·맛 비교와, 뻑뻑하지 않게 먹는 해동·데우기 방법까지. 헬스·식단 닭가슴살 추천 헬스갤 닭가슴살 가성비 닭가슴살 잇메이트 닭가슴살 바디나인 닭가슴살 닭가슴살 헬스식단 단백질">
+      <a class="card" href="posts/chicken-breast-best3/" data-cat="health" data-search="디시 헬스갤 추천 닭가슴살 BEST 3 — 잇메이트·바디나인·인생닭 비교 닭가슴살은 &#x27;제일 싼 것&#x27;과 &#x27;제일 맛있는 것&#x27;이 따로 있다. 브랜드별 식감·가성비·맛 비교와, 뻑뻑하지 않게 먹는 해동·데우기 방법까지. 헬스·식단 닭가슴살 추천 헬스갤 닭가슴살 가성비 닭가슴살 잇메이트 닭가슴살 바디나인 닭가슴살 닭가슴살 헬스식단 단백질" data-title="디시 헬스갤 추천 닭가슴살 BEST 3 — 잇메이트·바디나인·인생닭 비교" data-summary="닭가슴살은 &#x27;제일 싼 것&#x27;과 &#x27;제일 맛있는 것&#x27;이 따로 있다. 브랜드별 식감·가성비·맛 비교와, 뻑뻑하지 않게 먹는 해동·데우기 방법까지." data-cat-name="헬스·식단" data-emoji="🍗" data-thumb="assets/images/chicken-itm-steam.png">
   <span class="card__thumb card__thumb--health"><img class="card__img" src="assets/images/chicken-itm-steam.png" alt="" loading="lazy" decoding="async"></span>
   <span class="card__body">
     <span class="pill pill--health">헬스·식단</span>
@@ -117,7 +120,7 @@
     <span class="card__meta"><time datetime="2026-12-15">2026.12.15</time><span class="dot" aria-hidden="true">·</span>9분 읽기</span>
   </span>
 </a>
-<a class="card" href="posts/desk-1400-vs-1600/" data-cat="home" data-search="책상 1400 vs 1600 고르는 법 — 일반책상·모션데스크 추천 (2026년 12월 가격) 침대·옷장이 같이 있는 방이면 1400, 모니터 옆에 노트북과 교재까지 펼친다면 1600. 사이즈 판단 기준부터 일반책상·전동 모션데스크 실제 판매가 비교까지 한 번에. 가구·데스크 책상 1400 1600 책상 사이즈 추천 일반책상 추천 모션데스크 추천 원룸 책상 책상 모션데스크 원룸가구">
+<a class="card" href="posts/desk-1400-vs-1600/" data-cat="home" data-search="책상 1400 vs 1600 고르는 법 — 일반책상·모션데스크 추천 (2026년 12월 가격) 침대·옷장이 같이 있는 방이면 1400, 모니터 옆에 노트북과 교재까지 펼친다면 1600. 사이즈 판단 기준부터 일반책상·전동 모션데스크 실제 판매가 비교까지 한 번에. 가구·데스크 책상 1400 1600 책상 사이즈 추천 일반책상 추천 모션데스크 추천 원룸 책상 책상 모션데스크 원룸가구" data-title="책상 1400 vs 1600 고르는 법 — 일반책상·모션데스크 추천 (2026년 12월 가격)" data-summary="침대·옷장이 같이 있는 방이면 1400, 모니터 옆에 노트북과 교재까지 펼친다면 1600. 사이즈 판단 기준부터 일반책상·전동 모션데스크 실제 판매가 비교까지 한 번에." data-cat-name="가구·데스크" data-emoji="🪑" data-thumb="assets/images/desk-sofsys-1460.jpg">
   <span class="card__thumb card__thumb--home"><img class="card__img" src="assets/images/desk-sofsys-1460.jpg" alt="" loading="lazy" decoding="async"></span>
   <span class="card__body">
     <span class="pill pill--home">가구·데스크</span>
@@ -126,7 +129,7 @@
     <span class="card__meta"><time datetime="2026-12-15">2026.12.15</time><span class="dot" aria-hidden="true">·</span>13분 읽기</span>
   </span>
 </a>
-<a class="card" href="posts/humidifier-buying-checklist/" data-cat="living" data-search="2026 가습기 구매 체크리스트 — 가열식·초음파식·복합식·자연기화식 비교 가습기는 &#x27;비싼 게 답&#x27;이 아니라 방식이 답이다. 네 가지 방식의 위생·전기요금·소음 차이와 가습량(ml/h)·세척 구조 체크 순서, 실제 제품 2종 가격 비교. 생활·자취 가습기 추천 가습기 종류 가열식 가습기 초음파식 가습기 복합식 가습기 가습기 겨울가전 원룸살림">
+<a class="card" href="posts/humidifier-buying-checklist/" data-cat="living" data-search="2026 가습기 구매 체크리스트 — 가열식·초음파식·복합식·자연기화식 비교 가습기는 &#x27;비싼 게 답&#x27;이 아니라 방식이 답이다. 네 가지 방식의 위생·전기요금·소음 차이와 가습량(ml/h)·세척 구조 체크 순서, 실제 제품 2종 가격 비교. 생활·자취 가습기 추천 가습기 종류 가열식 가습기 초음파식 가습기 복합식 가습기 가습기 겨울가전 원룸살림" data-title="2026 가습기 구매 체크리스트 — 가열식·초음파식·복합식·자연기화식 비교" data-summary="가습기는 &#x27;비싼 게 답&#x27;이 아니라 방식이 답이다. 네 가지 방식의 위생·전기요금·소음 차이와 가습량(ml/h)·세척 구조 체크 순서, 실제 제품 2종 가격 비교." data-cat-name="생활·자취" data-emoji="💧" data-thumb="assets/images/hum-xiaomi-mijia2.png">
   <span class="card__thumb card__thumb--living"><img class="card__img" src="assets/images/hum-xiaomi-mijia2.png" alt="" loading="lazy" decoding="async"></span>
   <span class="card__body">
     <span class="pill pill--living">생활·자취</span>
@@ -135,7 +138,7 @@
     <span class="card__meta"><time datetime="2026-12-15">2026.12.15</time><span class="dot" aria-hidden="true">·</span>6분 읽기</span>
   </span>
 </a>
-<a class="card" href="posts/monitor-arm-guide/" data-cat="tech" data-search="싱글·듀얼 모니터암 총정리 — 27인치·32인치 사기 전 체크리스트 모니터암은 &#x27;인치 지원&#x27;만 보고 사면 실패한다. 베사홀·모니터 무게·책상 두께·설치 개수까지 확인 순서와, 2만 원대·3만 원대 실제 제품 비교. 가전·IT 모니터암 추천 싱글 모니터암 듀얼 모니터암 32인치 모니터암 모니터암 체크리스트 모니터암 데스크셋업 모니터갤">
+<a class="card" href="posts/monitor-arm-guide/" data-cat="tech" data-search="싱글·듀얼 모니터암 총정리 — 27인치·32인치 사기 전 체크리스트 모니터암은 &#x27;인치 지원&#x27;만 보고 사면 실패한다. 베사홀·모니터 무게·책상 두께·설치 개수까지 확인 순서와, 2만 원대·3만 원대 실제 제품 비교. 가전·IT 모니터암 추천 싱글 모니터암 듀얼 모니터암 32인치 모니터암 모니터암 체크리스트 모니터암 데스크셋업 모니터갤" data-title="싱글·듀얼 모니터암 총정리 — 27인치·32인치 사기 전 체크리스트" data-summary="모니터암은 &#x27;인치 지원&#x27;만 보고 사면 실패한다. 베사홀·모니터 무게·책상 두께·설치 개수까지 확인 순서와, 2만 원대·3만 원대 실제 제품 비교." data-cat-name="가전·IT" data-emoji="🖥️" data-thumb="assets/images/arm-lunalab-lite.jpg">
   <span class="card__thumb card__thumb--tech"><img class="card__img" src="assets/images/arm-lunalab-lite.jpg" alt="" loading="lazy" decoding="async"></span>
   <span class="card__body">
     <span class="pill pill--tech">가전·IT</span>
@@ -144,7 +147,7 @@
     <span class="card__meta"><time datetime="2026-12-15">2026.12.15</time><span class="dot" aria-hidden="true">·</span>8분 읽기</span>
   </span>
 </a>
-<a class="card" href="posts/qcy-earbuds-best3/" data-cat="tech" data-search="QCY 이어폰 추천 BEST 3 — T13 ANC vs 멜로버즈 HT05 vs HT08, 뭐가 다른가 QCY는 모델명이 헷갈린다. T13 ANC·HT05·HT08은 노이즈캔슬링 세기와 코덱, 배터리에서 갈린다. 2만 원대부터 4만 원대까지 뭘 골라야 하는지 표로 정리. 가전·IT QCY 이어폰 추천 QCY T13 ANC QCY HT05 멜로버즈 프로 HT08 가성비 블루투스 이어폰 QCY 블루투스이어폰 가성비">
+<a class="card" href="posts/qcy-earbuds-best3/" data-cat="tech" data-search="QCY 이어폰 추천 BEST 3 — T13 ANC vs 멜로버즈 HT05 vs HT08, 뭐가 다른가 QCY는 모델명이 헷갈린다. T13 ANC·HT05·HT08은 노이즈캔슬링 세기와 코덱, 배터리에서 갈린다. 2만 원대부터 4만 원대까지 뭘 골라야 하는지 표로 정리. 가전·IT QCY 이어폰 추천 QCY T13 ANC QCY HT05 멜로버즈 프로 HT08 가성비 블루투스 이어폰 QCY 블루투스이어폰 가성비" data-title="QCY 이어폰 추천 BEST 3 — T13 ANC vs 멜로버즈 HT05 vs HT08, 뭐가 다른가" data-summary="QCY는 모델명이 헷갈린다. T13 ANC·HT05·HT08은 노이즈캔슬링 세기와 코덱, 배터리에서 갈린다. 2만 원대부터 4만 원대까지 뭘 골라야 하는지 표로 정리." data-cat-name="가전·IT" data-emoji="🎧" data-thumb="assets/images/qcy-t13-anc.jpg">
   <span class="card__thumb card__thumb--tech"><img class="card__img" src="assets/images/qcy-t13-anc.jpg" alt="" loading="lazy" decoding="async"></span>
   <span class="card__body">
     <span class="pill pill--tech">가전·IT</span>
@@ -162,8 +165,8 @@
 <section class="section section--soft">
   <div class="wrap">
     <div class="section__head">
-      <h2>디시픽은 이렇게 고릅니다</h2>
-      <p>광고 글은 빼고, 실제로 써 본 사람 말만 남깁니다</p>
+      <h2>디시픽이 고르는 기준</h2>
+      <p>광고·협찬 글은 걷어내고, 실제 반응 좋은 제품만 남깁니다</p>
     </div>
     <ol class="how"><li class="how__item"><span class="how__step">STEP 01</span><strong>갤 글·댓글 전수 읽기</strong><p>최근 몇 달치 갤러리 글에서 광고성 글을 걸러내고, 실제로 써 본 사람의 평만 추립니다.</p></li><li class="how__item"><span class="how__step">STEP 02</span><strong>스펙과 후기 교차 확인</strong><p>제조사 표기 스펙과 갤 후기가 어긋나는 지점을 따로 표시합니다. 숫자만 보고 사면 걸리는 부분부터.</p></li><li class="how__item"><span class="how__step">STEP 03</span><strong>가격대별로 딱 정리</strong><p>예산 구간마다 살 만한 것만 남기고, 같은 값이면 뭐가 나은지 장단점으로 비교해 둡니다.</p></li></ol>
   </div>
