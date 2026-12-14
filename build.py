@@ -1133,7 +1133,7 @@ def build_post(site: dict, post: dict, posts: list[dict]) -> str:
             f'<li><a class="toc__link" href="#{t["id"]}">'
             f'<span class="toc__num" aria-hidden="true">{i}</span>'
             f'<span class="toc__label">{esc(t["title"])}</span>'
-            f'<span class="toc__arrow" aria-hidden="true">›</span>'
+            f'<span class="toc__arrow" aria-hidden="true">→</span>'
             f'</a></li>'
             for i, t in enumerate(toc_items, 1)
         )
