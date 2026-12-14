@@ -198,7 +198,7 @@ button { font-family: inherit; }
 .hero__sub {
   margin: 0 auto 30px; max-width: 38em;
   font-size: 15.5px; line-height: 1.75; color: #5b6270;
-  text-wrap: balance;
+  word-break: keep-all; text-wrap: balance;
 }
 
 .hero__search {
