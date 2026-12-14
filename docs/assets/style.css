@@ -502,24 +502,24 @@ body.is-post, body.is-category, body.is-page { background: var(--soft); }
 /* -------------------------------------------------------------------- toc */
 
 .toc {
-  margin: 26px 0 4px; padding: 20px 24px;
+  margin: 26px 0 4px; padding: 22px 26px;
   background: var(--soft); border: 1px solid var(--line); border-radius: 14px;
 }
 .toc__title {
-  margin: 0 0 4px; font-size: 11.5px; font-weight: 800;
+  margin: 0 0 4px; font-size: 12.5px; font-weight: 800;
   letter-spacing: .12em; text-transform: uppercase; color: var(--navy);
 }
 .toc__hint {
-  margin: 0 0 12px; font-size: 12px; line-height: 1.5;
+  margin: 0 0 14px; font-size: 13px; line-height: 1.55;
   color: #8b93a3; letter-spacing: -.01em;
 }
-.toc__list { margin: 0; padding-left: 0; list-style: none; counter-reset: toc; font-size: 14px; color: #3d4453; }
-.toc__list li { position: relative; margin: 5px 0; padding-left: 27px; line-height: 1.6; counter-increment: toc; }
+.toc__list { margin: 0; padding-left: 0; list-style: none; counter-reset: toc; font-size: 15.5px; color: #3d4453; }
+.toc__list li { position: relative; margin: 10px 0; padding-left: 32px; line-height: 1.72; counter-increment: toc; }
 .toc__list li::before {
-  content: counter(toc); position: absolute; left: 1px; top: .18em;
-  width: 17px; height: 17px; border-radius: 5px; background: #fff;
+  content: counter(toc); position: absolute; left: 1px; top: .1em;
+  width: 21px; height: 21px; border-radius: 6px; background: #fff;
   border: 1px solid #dfe3ec; color: #6b7280;
-  font-size: 10.5px; font-weight: 700; line-height: 15px; text-align: center;
+  font-size: 11.5px; font-weight: 700; line-height: 19px; text-align: center;
 }
 .toc__list a { color: #3d4453; }
 .toc__list a:hover { color: var(--navy); }
@@ -961,7 +961,10 @@ body.is-post, body.is-category, body.is-page { background: var(--soft); }
   .product__name { font-size: 17px !important; }
   .spec { grid-template-columns: 72px 1fr; gap: 10px; }
   .ctaband { padding: 24px 18px; }
-  .toc { padding: 16px 18px; }
+  .toc { padding: 18px 20px; }
+  .toc__hint { font-size: 12.5px; margin-bottom: 12px; }
+  .toc__list { font-size: 15px; }
+  .toc__list li { margin: 9px 0; padding-left: 30px; line-height: 1.7; }
   .quickpick { padding: 20px 16px 18px; margin-top: 20px; }
   .quickpick__title { font-size: 18px !important; }
   .quickpick__list li { font-size: 14.5px; }

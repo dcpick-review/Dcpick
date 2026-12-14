@@ -281,6 +281,8 @@ TOC_DEFAULT_TITLE = {
 }
 
 
+TOC_MAX_ITEMS = 5
+
 def prepare_toc(post: dict) -> None:
     """h2 성격의 블록에 id 를 붙이고 목차 항목을 모읍니다."""
     toc = []
@@ -1076,7 +1078,7 @@ def build_post(site: dict, post: dict, posts: list[dict]) -> str:
 
     toc_html = ""
     if post["_toc"]:
-        items = "".join(f'<li><a href="#{t["id"]}">{esc(t["title"])}</a></li>' for t in post["_toc"])
+        items = "".join(f'<li><a href="#{t["id"]}">{esc(t["title"])}</a></li>' for t in post["_toc"][:TOC_MAX_ITEMS])
         toc_html = f"""<nav class="toc" aria-label="목차">
   <p class="toc__title">목차</p>
   <p class="toc__hint">원하는 항목을 누르면 해당 구간으로 바로 이동합니다</p>
