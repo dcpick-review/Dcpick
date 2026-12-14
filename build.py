@@ -1129,7 +1129,6 @@ def build_post(site: dict, post: dict, posts: list[dict]) -> str:
         <time datetime="{esc(post["date"])}">{fmt_date_long(post["date"])}</time>
         <span class="dot" aria-hidden="true">·</span>{post["_minutes"]}분 읽기{updated_html}
       </div>
-      {f'<p class="post__summary">{esc(post["summary"])}</p>' if post["summary"] else ''}
       {('<p class="demo-note"><strong>샘플 글</strong> — 제품·문구는 형식 예시입니다. 실제 발행 전에 확인한 정보로 바꿔 주세요.</p>' if post.get("demo") else '')}
     </header>
 
