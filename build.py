@@ -210,7 +210,6 @@ def load_posts(site: dict) -> list[dict]:
             "_file": name,
         }
         post["_toc"] = []
-        post["_minutes"] = estimate_minutes(post)
         seen[slug] = name
         posts.append(post)
 
@@ -223,50 +222,6 @@ def load_posts(site: dict) -> list[dict]:
     if demo:
         warn(f"샘플(_demo) 글 {len(demo)}편: {', '.join(demo)} — 실제 발행 전에 내용을 바꾸거나 지우세요")
     return posts
-
-
-def block_text(block: dict) -> str:
-    parts: list[str] = []
-    for key in ("text", "title", "intro", "desc", "tagline", "caption", "note", "html"):
-        val = block.get(key)
-        if isinstance(val, str):
-            parts.append(re.sub(r"<[^>]+>", " ", val))
-    for key in ("items", "pros", "cons", "recommend"):
-        val = block.get(key)
-        if isinstance(val, list):
-            for item in val:
-                if isinstance(item, str):
-                    parts.append(item)
-                elif isinstance(item, dict):
-                    for k in ("q", "a", "name", "who", "why", "text", "label"):
-                        if isinstance(item.get(k), str):
-                            parts.append(item[k])
-                    for k in ("pros", "cons"):
-                        if isinstance(item.get(k), str):
-                            parts.append(item[k])
-    for key in ("positive", "negative", "neutral"):
-        for q in block.get(key) or []:
-            if isinstance(q, dict):
-                parts.append(str(q.get("text", "")))
-            elif isinstance(q, str):
-                parts.append(q)
-    for row in block.get("rows") or []:
-        parts.extend(str(c) for c in row)
-    for group in block.get("groups") or []:
-        if isinstance(group, dict):
-            parts.append(str(group.get("label", "")))
-            parts.extend(str(i) for i in group.get("items") or [])
-    if isinstance(block.get("quote"), dict):
-        parts.append(str(block["quote"].get("text", "")))
-    for spec in block.get("specs") or []:
-        parts.extend(str(s) for s in spec)
-    return " ".join(parts)
-
-
-def estimate_minutes(post: dict) -> int:
-    text = " ".join(block_text(b) for b in post["blocks"] if isinstance(b, dict))
-    chars = len(re.sub(r"\s+", "", text))
-    return max(1, round(chars / 500))
 
 
 # --------------------------------------------------------------------------
@@ -949,7 +904,7 @@ def post_card(post: dict, rel: str) -> str:
     <span class="pill pill--{esc(post["category"])}">{esc(cat["name"])}</span>
     <span class="card__title">{esc(post["title"])}</span>
     <span class="card__summary">{esc(post["summary"])}</span>
-    <span class="card__meta"><time datetime="{esc(post["date"])}">{fmt_date(post["date"])}</time><span class="dot" aria-hidden="true">·</span>{post["_minutes"]}분 읽기</span>
+    <span class="card__meta"><time datetime="{esc(post["date"])}">{fmt_date(post["date"])}</time></span>
   </span>
 </a>"""
 
@@ -1005,7 +960,7 @@ def build_home(site: dict, posts: list[dict]) -> str:
     <span class="feature__title">{esc(top["title"])}</span>
   </span>
   <span class="feature__summary">{esc(top["summary"])}</span>
-  <span class="feature__meta">{fmt_date(top["date"])} · {top["_minutes"]}분 읽기 · {esc(top["_cat"]["name"])}</span>
+  <span class="feature__meta">{fmt_date(top["date"])} · {esc(top["_cat"]["name"])}</span>
 </a>"""
     else:
         top_block = ""
@@ -1186,8 +1141,7 @@ def build_post(site: dict, post: dict, posts: list[dict]) -> str:
       <a class="pill pill--{esc(post["category"])}" href="{rel}category/{cat["slug"]}/">{esc(cat["name"])}</a>
       <h1 class="post__title">{esc(post["title"])}</h1>
       <div class="post__meta">
-        <time datetime="{esc(post["date"])}">{fmt_date_long(post["date"])}</time>
-        <span class="dot" aria-hidden="true">·</span>{post["_minutes"]}분 읽기{updated_html}
+        <time datetime="{esc(post["date"])}">{fmt_date_long(post["date"])}</time>{updated_html}
       </div>
       {('<p class="demo-note"><strong>샘플 글</strong> — 제품·문구는 형식 예시입니다. 실제 발행 전에 확인한 정보로 바꿔 주세요.</p>' if post.get("demo") else '')}
     </header>
