@@ -3,7 +3,7 @@
   "title": "QCY 이어폰 추천 BEST 3 — T13 ANC vs 멜로버즈 HT05 vs HT08, 뭐가 다른가",
   "category": "tech",
   "date": "2026-11-20",
-  "updated": "2026-11-20",
+  "updated": "2026-12-15",
   "summary": "QCY는 모델명이 헷갈린다. T13 ANC·HT05·HT08은 노이즈캔슬링 세기와 코덱, 배터리에서 갈린다. 2만 원대부터 4만 원대까지 뭘 골라야 하는지 표로 정리.",
   "description": "QCY T13 ANC, 멜로버즈 HT05, 멜로버즈 프로 HT08을 ANC 세기·배터리·코덱·방수 기준으로 비교했습니다. 2만 원대 가성비부터 46dB·LDAC까지, 사기 전 체크포인트 포함.",
   "keywords": ["QCY 이어폰 추천", "QCY T13 ANC", "QCY HT05", "멜로버즈 프로 HT08", "가성비 블루투스 이어폰"],
@@ -16,15 +16,15 @@
       "title": "2만 원대면 T13 ANC, 조용함이 목적이면 HT08, 그 사이가 HT05",
       "items": [
         { "label": "가성비", "text": "**T13 ANC** — 2만 원대에 ANC·저지연 68ms까지" },
-        { "label": "노캔", "text": "**HT08** — 표기 46dB·LDAC. 대신 4만 원대" },
-        { "label": "중간", "text": "**HT05** — 40dB·IPX5·5분 충전. 3만 원대 후반" }
+        { "label": "노캔", "text": "**HT08** — 표기 46dB·LDAC. 대신 4만 원대 후반" },
+        { "label": "중간", "text": "**HT05** — 40dB·IPX5·5분 충전. 4만 원대 초반" }
       ],
-      "pick": { "name": "QCY T13 ANC", "price": "2만 원대", "reason": "ANC + 30시간 + 저지연", "url": "https://influencers.coupang.com/s/ggultip", "label": "🔥 QCY 이어폰 실시간 가격 보기" },
+      "pick": { "name": "QCY T13 ANC", "price": "2만 원대", "reason": "ANC + 30시간 + 저지연", "url": "https://link.coupang.com/a/jvfmARWlMW", "label": "🔥 QCY 이어폰 실시간 가격 보기" },
       "note": "가격은 판매처·세일에 따라 변동이 큽니다 · 아래 표의 수치는 제조사 표기 기준"
     },
 
     { "type": "lead", "text": "QCY는 **모델명이 제일 어렵다**. T13, T13 ANC, HT05, HT08, 에일리버즈… 이름만 봐서는 뭐가 상위인지 알 수 없음." },
-    { "type": "p", "text": "정리하면 세 갈래임. **2만 원대 T13 ANC**, **3만 원대 후반 HT05**, **4만 원대 HT08**. 가격이 오를수록 노이즈캔슬링 세기와 코덱이 좋아짐. 반대로 배터리 시간은 크게 차이 나지 않음." },
+    { "type": "p", "text": "정리하면 세 갈래임. **2만 원대 T13 ANC**, **4만 원대 초반 HT05**, **4만 원대 후반 HT08**. 가격이 오를수록 노이즈캔슬링 세기와 코덱이 좋아짐. 반대로 배터리 시간은 크게 차이 나지 않음." },
     { "type": "note", "tone": "warn", "text": "QCY는 **가격 변동 폭이 큰 브랜드**임. 같은 모델이 세일에 따라 1만 원 이상 내려가니, 결제 전 실시간 가격을 보고 사는 게 좋음." },
 
     { "type": "h2", "text": "한눈에 비교 — T13 ANC · HT05 · HT08" },
@@ -41,7 +41,7 @@
         ["마이크", "4개(ENC)", "6개", "6개"],
         ["방수", "표기 없음", "IPX5", "IPX5"],
         ["특징", "저지연 68ms · 앱 ANC 조절", "5분 충전 1시간 · 투명 모드", "멀티포인트 2대 · 10분 충전 1시간"],
-        ["가격대", "2만 원대", "3만 원대 후반", "4만 원대"]
+        ["가격대", "2만 원대 (28,200원)", "4만 원대 초반 (41,100원)", "4만 원대 후반 (49,900원)"]
       ]
     },
 
@@ -50,7 +50,7 @@
       "rank": 1,
       "name": "QCY T13 ANC",
       "brand": "QCY",
-      "price": "2만 원대",
+      "price": "2만 원대 · 28,200원",
       "tagline": "2만 원대에 ANC·30시간·저지연 68ms. QCY 입문은 사실상 이 모델.",
       "desc": "가격 대비 기본기가 가장 탄탄한 모델임. ANC가 최대 28~30dB로 HT05·HT08보다 약하지만, 지하철·버스 정도는 체감이 됨. 이 가격대에 보기 드문 **저지연 68ms 모드**가 있어 게임·영상 볼 때도 무난함.",
       "image": "assets/images/qcy-t13-anc.jpg",
@@ -64,7 +64,7 @@
       "cons": ["ANC 세기가 HT05·HT08보다 약함", "방수 등급 표기가 없음", "코덱은 AAC까지 — LDAC 없음"],
       "recommend": ["QCY를 처음 사는 사람", "2만 원대에서 ANC까지 원하는 사람", "영상·게임을 같이 보는 사람"],
       "quote": { "text": "가격 대비 기본기가 가장 탄탄한 모델. ANC 최대 28~30dB, 저지연 68ms 모드", "label": "구매 포인트 정리", "source": "제조사·가격비교 자료 정리" },
-      "cta": { "url": "https://influencers.coupang.com/s/ggultip", "label": "🔥 T13 ANC 실시간 가격 보기", "note": "쿠팡 스토어프론트에서 확인 · 직통 링크 준비 중" }
+      "cta": { "url": "https://link.coupang.com/a/jvfmARWlMW", "label": "🔥 T13 ANC 실시간 가격 보기", "note": "2026-12-15 기준 28,200원 · 실시간 가격은 링크에서 확인" }
     },
 
     { "type": "h2", "text": "BEST 2 — QCY 멜로버즈 HT05" },
@@ -72,7 +72,7 @@
       "rank": 2,
       "name": "QCY MeloBuds ANC (HT05)",
       "brand": "QCY",
-      "price": "3만 원대 후반",
+      "price": "4만 원대 초반 · 41,100원",
       "tagline": "40dB 하이브리드 ANC + IPX5 + 5분 충전 1시간. 중간 지점.",
       "desc": "노캔 세기와 가격의 균형을 잡은 모델임. 하이브리드 ANC가 40dB로 T13 ANC보다 확실히 세고, **IPX5 방수**라 운동할 때도 부담이 적음. 5분 충전으로 1시간 재생되는 급속 충전도 이 모델의 장점임.",
       "image": "assets/images/qcy-ht05.jpg",
@@ -86,7 +86,7 @@
       "cons": ["T13 ANC보다 1만 원 이상 비쌈", "블루투스 5.2로 한 세대 아래", "LDAC 미지원"],
       "recommend": ["지하철·버스 통근이 긴 사람", "운동할 때 쓸 이어폰이 필요한 사람", "노캔과 가격의 중간을 원하는 사람"],
       "quote": { "text": "하이브리드 ANC 40dB에 IPX5, 5분 충전으로 약 1시간 재생", "label": "구매 포인트 정리", "source": "제조사·가격비교 자료 정리" },
-      "cta": { "url": "https://influencers.coupang.com/s/ggultip", "label": "🔥 HT05 실시간 가격 보기", "note": "쿠팡 스토어프론트에서 확인 · 직통 링크 준비 중" }
+      "cta": { "url": "https://link.coupang.com/a/jvfvyE3YMC", "label": "🔥 HT05 실시간 가격 보기", "note": "2026-12-15 기준 41,100원 · 실시간 가격은 링크에서 확인" }
     },
 
     { "type": "h2", "text": "BEST 3 — QCY 멜로버즈 프로 HT08" },
@@ -94,7 +94,7 @@
       "rank": 3,
       "name": "QCY MeloBuds Pro (HT08)",
       "brand": "QCY",
-      "price": "4만 원대",
+      "price": "4만 원대 후반 · 49,900원",
       "tagline": "표기 46dB·LDAC·멀티포인트·34시간. QCY의 상단.",
       "desc": "QCY 라인업에서 스펙이 가장 높은 모델임. 표기 46dB 하이브리드 ANC에 **LDAC**까지 지원하고, 케이스 포함 34시간으로 배터리도 가장 김. 다만 후기에서 **ANC를 켜고 끈 차이가 크지 않게 느껴진다**는 지적이 반복되고, 기본 EQ가 아쉬워 앱에서 직접 잡아야 함.",
       "image": "assets/images/qcy-ht08.png",
@@ -108,7 +108,7 @@
       "cons": ["ANC 체감 차이가 작다는 후기가 반복됨", "기본 EQ가 아쉬워 앱 조정이 필요", "아이폰에서는 LDAC 사용 불가"],
       "recommend": ["QCY에서 가장 좋은 걸 사려는 사람", "안드로이드에서 LDAC을 써 보려는 사람", "폰·노트북을 번갈아 쓰는 사람"],
       "quote": { "text": "ANC를 켠 것과 끈 것의 차이가 크지 않게 느껴진다는 후기가 여럿. LDAC은 아이폰에서 쓸 수 없음", "label": "구매 포인트 정리", "source": "실사용 후기·제조사 표기 정리" },
-      "cta": { "url": "https://influencers.coupang.com/s/ggultip", "label": "🔥 HT08 실시간 가격 보기", "note": "쿠팡 스토어프론트에서 확인 · 직통 링크 준비 중" }
+      "cta": { "url": "https://link.coupang.com/a/jvfyaLtuRo", "label": "🔥 HT08 실시간 가격 보기", "note": "2026-12-15 기준 49,900원(케이스 포함 구성) · 실시간 가격은 링크에서 확인" }
     },
 
     { "type": "h2", "text": "가벼운 오픈형이 필요하면 — 에일리버즈" },
@@ -164,8 +164,8 @@
       "intro": "가격은 판매처·세일에 따라 달라집니다. 링크에서 실시간 가격을 확인하세요.",
       "items": [
         { "name": "T13 ANC", "pros": "2만 원대 · ANC 28~30dB · 30시간 · 저지연 68ms", "cons": "노캔 약함 · 방수 표기 없음 · LDAC 없음" },
-        { "name": "HT05", "pros": "3만 원대 후반 · 40dB · IPX5 · 5분 충전", "cons": "BT 5.2 · LDAC 없음" },
-        { "name": "HT08", "pros": "4만 원대 · 46dB 표기 · LDAC · 34시간 · 멀티포인트", "cons": "ANC 체감 작음 · 기본 EQ · 아이폰 LDAC 불가" },
+        { "name": "HT05", "pros": "4만 원대 초반 · 40dB · IPX5 · 5분 충전", "cons": "BT 5.2 · LDAC 없음" },
+        { "name": "HT08", "pros": "4만 원대 후반 · 46dB 표기 · LDAC · 34시간 · 멀티포인트", "cons": "ANC 체감 작음 · 기본 EQ · 아이폰 LDAC 불가" },
         { "name": "에일리버즈", "pros": "33,600원 · 세미 오픈형 · 장시간 착용", "cons": "노캔·저음 약함" }
       ]
     },
@@ -197,6 +197,6 @@
 
     { "type": "note", "tone": "info", "text": "가격은 판매처와 세일에 따라 크게 달라집니다(QCY는 최저가 기록과 평시 가격 차이가 큰 편). 결제 전 링크에서 실시간 가격을 확인해 주세요." },
 
-    { "type": "cta", "title": "QCY 이어폰, 지금 가격으로 비교하세요", "text": "같은 모델도 세일에 따라 1만 원 이상 차이 납니다.", "url": "https://influencers.coupang.com/s/ggultip", "label": "⚡ QCY 이어폰 실시간 가격 확인하기" }
+    { "type": "cta", "title": "QCY 이어폰, 지금 가격으로 비교하세요", "text": "같은 모델도 세일에 따라 1만 원 이상 차이 납니다.", "url": "https://link.coupang.com/a/jvfmARWlMW", "label": "⚡ QCY 이어폰 실시간 가격 확인하기" }
   ]
 }
