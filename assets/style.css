@@ -692,21 +692,42 @@ body.is-post, body.is-category, body.is-page { background: var(--soft); }
 /* ---------------------------------------------------------------- product */
 
 .product {
-  margin: 32px 0; padding: 26px 28px 24px;
+  margin: 32px 0; padding: 24px 28px 24px;
   border: 1px solid var(--line-strong); border-radius: 18px; background: #fff;
   box-shadow: var(--shadow-sm);
 }
 
-.product__head { display: flex; gap: 16px; align-items: flex-start; }
+/* 제품 사진 — 카드 상단의 큰 이미지. 사진 자체가 쿠팡 직통 링크입니다. */
+.product__media {
+  position: relative; display: block;
+  width: 100%; max-width: 480px; margin: 0 auto 20px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--soft); overflow: hidden;
+  text-decoration: none !important; color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.product__media:hover { border-color: var(--line-strong); }
+.product__media:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .product__img {
-  flex: none; width: 92px; height: 92px; object-fit: cover;
-  border-radius: 12px; border: 1px solid var(--line); background: var(--soft);
+  display: block; width: 100%; height: auto; max-width: none;
+  aspect-ratio: 1 / 1; object-fit: contain; background: var(--soft);
+  transition: transform .28s ease;
 }
-.product__emoji {
-  flex: none; width: 62px; height: 62px; border-radius: 14px;
-  display: grid; place-items: center; font-size: 28px; background: var(--soft-2);
+.product__media:hover .product__img { transform: scale(1.025); }
+.product__media-hint {
+  position: absolute; right: 10px; bottom: 10px;
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 5px 11px; border-radius: 999px;
+  background: rgba(18, 21, 27, .74); color: #fff;
+  font-size: 11.5px; font-weight: 700; letter-spacing: -.01em;
+  pointer-events: none;
 }
+.product__media-hint span { font-size: 11px; opacity: .9; }
 .product__titles { min-width: 0; }
+.product__emoji {
+  display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 1;
+  font-size: 64px; background: var(--soft-2);
+}
 .product__rank {
   display: inline-block; margin-bottom: 6px;
   padding: 2px 8px; border-radius: 5px;
@@ -1014,9 +1035,12 @@ body.is-post, body.is-category, body.is-page { background: var(--soft); }
   .post__body h3 { font-size: 17px; margin-top: 32px; }
   .reactions__grid { grid-template-columns: 1fr; }
   .proscons__grid { grid-template-columns: 1fr; }
-  .product { padding: 18px 16px 18px; }
-  .product__head { gap: 12px; }
-  .product__img { width: 72px; height: 72px; }
+  .product { padding: 0 16px 18px; }
+  .product__media {
+    max-width: none; margin: 0 -16px 16px;
+    border: 0; border-radius: 17px 17px 0 0;
+  }
+  .product__media-hint { right: 12px; bottom: 12px; padding: 5px 10px; }
   .product__name { font-size: 17px !important; }
   .spec { grid-template-columns: 72px 1fr; gap: 10px; }
   .ctaband { padding: 24px 18px; }

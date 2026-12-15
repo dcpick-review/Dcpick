@@ -379,22 +379,48 @@ def render_quote_block(quote) -> str:
     )
 
 
+def render_product_media(block: dict, ctx: dict, name: str, url: str) -> str:
+    """제품 카드 맨 위의 큰 사진. 사진을 누르면 해당 제품 쿠팡 직통 링크로 이동합니다."""
+    rel = ctx["rel"]
+    if block.get("image"):
+        inner = (
+            f'<img class="product__img" src="{img_src(str(block["image"]), rel)}" '
+            f'alt="{esc(name)}" loading="lazy" decoding="async">'
+        )
+    else:
+        # 사진이 없으면 이모지로 같은 자리를 채웁니다(링크는 그대로 동작).
+        inner = (
+            f'<div class="product__emoji" aria-hidden="true">'
+            f'{esc(block.get("emoji") or ctx["post"]["emoji"])}</div>'
+        )
+    if url:
+        hint = '<span class="product__media-hint" aria-hidden="true">쿠팡에서 보기 <span>↗</span></span>'
+        return (
+            f'<a class="product__media" href="{url_attr(url, rel)}" target="_blank" '
+            'rel="sponsored noopener noreferrer" '
+            f'aria-label="{esc(name)} — 쿠팡 상품 페이지로 이동(새 창)">'
+            f'{inner}{hint}</a>'
+        )
+    return f'<div class="product__media product__media--static">{inner}</div>'
+
+
 def render_product(block: dict, ctx: dict) -> str:
     rel = ctx["rel"]
     name = str(block.get("name") or "제품")
     rank = block.get("rank")
     badge = str(block.get("badge") or "")
+    cta = block.get("cta") or {}
+    url = cta.get("url") or block.get("url") or ""
+    label = cta.get("label") or "🔥 지금 쿠팡 실시간 할인가·후기 보기"
+    if url and "REPLACE_ME" in url:
+        warn(f"{ctx['post']['_file']}: '{name}' CTA 주소가 아직 자리표시자입니다")
+
     parts: list[str] = ['<section class="product">']
 
-    head = ['<div class="product__head">']
-    if block.get("image"):
-        head.append(
-            f'<img class="product__img" src="{img_src(str(block["image"]), rel)}" '
-            f'alt="{esc(name)}" loading="lazy" decoding="async">'
-        )
-    else:
-        head.append(f'<div class="product__emoji" aria-hidden="true">{esc(block.get("emoji") or ctx["post"]["emoji"])}</div>')
-    head.append('<div class="product__titles">')
+    # 1) 큰 제품 사진 — 사진 자체가 쿠팡 직통 링크입니다.
+    parts.append(render_product_media(block, ctx, name, url))
+
+    head = ['<div class="product__titles">']
     if rank or badge:
         label = badge or f"TOP {rank}"
         head.append(f'<span class="product__rank">{esc(label)}</span>')
@@ -406,7 +432,7 @@ def render_product(block: dict, ctx: dict) -> str:
         meta_bits.append(f'<span class="product__price">{esc(block["price"])}</span>')
     if meta_bits:
         head.append('<p class="product__meta">' + " · ".join(meta_bits) + "</p>")
-    head.append("</div></div>")
+    head.append("</div>")
     parts.extend(head)
 
     if block.get("tagline"):
@@ -418,11 +444,6 @@ def render_product(block: dict, ctx: dict) -> str:
     parts.append(render_recommend(block.get("recommend")))
     parts.append(render_quote_block(block.get("quote")))
 
-    cta = block.get("cta") or {}
-    url = cta.get("url") or block.get("url") or ""
-    label = cta.get("label") or "🔥 지금 쿠팡 실시간 할인가·후기 보기"
-    if url and "REPLACE_ME" in url:
-        warn(f"{ctx['post']['_file']}: '{name}' CTA 주소가 아직 자리표시자입니다")
     parts.append('<div class="product__cta">' + cta_button(url, label, rel) + "</div>")
     if cta.get("note"):
         parts.append(f'<p class="cta__note">{esc(cta["note"])}</p>')
