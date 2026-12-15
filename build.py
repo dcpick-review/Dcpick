@@ -26,6 +26,7 @@ import sys
 from datetime import date, datetime, timezone, timedelta
 from email.utils import format_datetime
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 CONTENT_DIR = ROOT / "content"
@@ -68,6 +69,17 @@ def home_href(rel: str) -> str:
 
 def site_url(base: str, path: str) -> str:
     return base.rstrip("/") + "/" + path.lstrip("/")
+
+
+def base_path(site: dict) -> str:
+    """base_url 의 경로 부분 — 'https://x.github.io/Dcpick' -> '/Dcpick'. 루트 배포면 ''. """
+    return urlparse(str(site.get("base_url") or "")).path.rstrip("/")
+
+
+def abs_root(site: dict) -> str:
+    """사이트의 루트 경로(끝에 '/' 포함). 어느 하위 주소에서 열려도 깨지지 않는 절대 경로의 접두사."""
+    path = base_path(site)
+    return path + "/" if path else "/"
 
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
@@ -821,8 +833,12 @@ def page_html(
     noindex: bool = False,
     extra_head: str = "",
     body_class: str = "",
+    root: str | None = None,
+    head_prefix: str = "",
 ) -> str:
-    rel = rel_prefix(out_path)
+    # root 를 주면 사이트 루트 기준 절대 경로('/Dcpick/...')로 링크를 만든다.
+    # 404.html 처럼 임의의 하위 주소에서 그대로 렌더되는 페이지는 이 방식이어야 에셋이 깨지지 않는다.
+    rel = root if root is not None else rel_prefix(out_path)
     canonical = site_url(site["base_url"], canonical_path)
     head = [
         '<meta charset="utf-8">',
@@ -857,6 +873,8 @@ def page_html(
     for obj in jsonld or []:
         head.append('<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>")
     head.append(extra_head)
+    if head_prefix:
+        head.insert(0, head_prefix)
 
     return f"""<!doctype html>
 <html lang="{esc(site["lang"])}">
@@ -1308,7 +1326,7 @@ def build_static_page(site: dict, page_key: str, title: str, blocks: list[dict])
 
 
 def build_404(site: dict) -> str:
-    rel = rel_prefix("404.html")
+    rel = abs_root(site)
     body = f"""<div class="post-wrap">
   <div class="notfound">
     <p class="notfound__code">404</p>
@@ -1325,6 +1343,34 @@ def build_404(site: dict) -> str:
         body=body,
         canonical_path="404.html",
         noindex=True,
+        root=rel,
+        head_prefix=build_404_redirect(site),
+    )
+
+
+def build_404_redirect(site: dict) -> str:
+    """소문자로 잘못 들어온 주소(예: /dcpick/posts/...)를 정식 대소문자(/Dcpick/...)로 돌려보내는 작은 스크립트.
+
+    GitHub Pages 경로는 대소문자를 가리기 때문에 /dcpick/... 은 404 로 떨어지고 이 페이지가 뜬다.
+    정식 주소(BASE)로 시작하는 경우는 건드리지 않으므로 리다이렉트가 반복되지 않는다.
+    """
+    base = base_path(site)
+    if not base:
+        return ""
+    return (
+        "<script>\n"
+        "/* 소문자로 잘못 들어온 주소를 정식 주소로 되돌립니다 */\n"
+        "(function () {\n"
+        f"  var BASE = {json.dumps(base, ensure_ascii=False)};\n"
+        "  var path = location.pathname;\n"
+        "  var low = BASE.toLowerCase();\n"
+        "  var head = path.slice(0, low.length);\n"
+        "  if (head !== BASE && head.toLowerCase() === low &&\n"
+        "      (path.length === low.length || path.charAt(low.length) === \"/\")) {\n"
+        "    location.replace(BASE + path.slice(low.length) + location.search + location.hash);\n"
+        "  }\n"
+        "})();\n"
+        "</script>"
     )
 
 
@@ -1419,7 +1465,7 @@ def build_headers() -> str:
 HREF_RE = re.compile(r'(?:href|src)="([^"]+)"')
 
 
-def verify_output(out_dir: Path) -> list[str]:
+def verify_output(out_dir: Path, base: str = "") -> list[str]:
     problems: list[str] = []
     for html_file in out_dir.rglob("*.html"):
         text = html_file.read_text(encoding="utf-8")
@@ -1430,7 +1476,12 @@ def verify_output(out_dir: Path) -> list[str]:
             clean = target.split("#", 1)[0].split("?", 1)[0]
             if not clean:
                 continue
-            resolved = (base_dir / clean).resolve()
+            if clean.startswith("/"):
+                # 사이트 루트 기준 절대 경로는 배포 경로(base)를 떼고 출력 폴더에서 찾는다.
+                if not base or not (clean == base or clean.startswith(base + "/")):
+                    continue  # 이 사이트 밖의 루트 경로
+                clean = clean[len(base):] or "/"
+            resolved = (base_dir / clean.lstrip("/")).resolve()
             if clean.endswith("/"):
                 resolved = resolved / "index.html"
             if not resolved.exists():
@@ -1508,7 +1559,7 @@ def main() -> int:
     write("_headers", build_headers())
     write(".nojekyll", "")
 
-    problems = verify_output(DIST_DIR)
+    problems = verify_output(DIST_DIR, base_path(site))
     print()
     if problems:
         print(f"깨진 내부 링크 {len(problems)}건:", file=sys.stderr)
