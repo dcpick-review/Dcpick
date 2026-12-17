@@ -5,7 +5,7 @@
     <link>https://dcpick-review.github.io/Dcpick/</link>
     <description>디시인사이드 갤러리와 커뮤니티에 올라온 실사용 후기를 읽고, 살 만한 물건만 골라 정리하는 구매 가이드. 광고 글은 빼고 실제 사용자 말만 남겼습니다.</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 16 Dec 2026 01:01:12 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 17:50:22 +0900</lastBuildDate>
     <atom:link href="https://dcpick-review.github.io/Dcpick/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>푸쉬업바 추천 TOP 3 — 멜킨 vs 핏에이블 스틸 vs 나이키, 고정형·회전형에서 갈린다</title>
@@ -72,12 +72,44 @@
       <description>QCY는 모델명이 헷갈린다. T13 ANC·HT05·HT08은 노이즈캔슬링 세기와 코덱, 배터리에서 갈린다. 2만 원대부터 4만 원대까지 뭘 골라야 하는지 표로 정리.</description>
     </item>
     <item>
+      <title>고데기 추천 TOP 3 — 보다나 컴팩트 vs JMW W6001 vs 글램팜 GP105</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/hair-iron-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/hair-iron-best3/</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0900</pubDate>
+      <category>생활·자취</category>
+      <description>고데기는 발열판 소재(세라믹·티타늄·힐링스톤), 온도 조절, 판 폭에서 갈린다. 2만 원대 보다나 컴팩트, 5만 원대 JMW, 10만 원대 글램팜 GP105를 휴대·가성비·모발 손상 기준으로 비교.</description>
+    </item>
+    <item>
       <title>디시 헬스갤 추천 닭가슴살 BEST 3 — 잇메이트·바디나인·인생닭 비교</title>
       <link>https://dcpick-review.github.io/Dcpick/posts/chicken-breast-best3/</link>
       <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/chicken-breast-best3/</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0900</pubDate>
       <category>헬스·식단</category>
       <description>닭가슴살은 &#x27;제일 싼 것&#x27;과 &#x27;제일 맛있는 것&#x27;이 따로 있다. 브랜드별 식감·가성비·맛 비교와, 뻑뻑하지 않게 먹는 해동·데우기 방법까지.</description>
+    </item>
+    <item>
+      <title>전기 면도기 추천 TOP 3 — 필립스 SkinIQ 9000 vs 5000 vs 3000X, 회전식에서 갈린다</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/electric-shaver-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/electric-shaver-best3/</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0900</pubDate>
+      <category>생활·자취</category>
+      <description>전기 면도기는 왕복식(브라운·파나소닉)과 회전식(필립스)에서 갈리고, 그다음이 피부 타입·방수·세척 방식이다. SkinIQ 9000·5000·3000X를 절삭력·자극·가격 기준으로 비교.</description>
+    </item>
+    <item>
+      <title>무선 청소기 추천 TOP 3 — 드리미 V11 vs LG 코드제로 A9 Air vs 샤크 NEO+</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/cordless-vacuum-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/cordless-vacuum-best3/</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 +0900</pubDate>
+      <category>생활·자취</category>
+      <description>무선 청소기는 흡입력(20,000Pa·200AW), 배터리(30분·60~90분), 무게 2kg 전후, 헤파필터에서 갈린다. 드리미 V11·LG 코드제로 A9 Air·샤크 에보 NEO+를 가성비·브랜드·경량 기준으로 비교.</description>
+    </item>
+    <item>
+      <title>게이밍 헤드셋 추천 TOP 3 — 스틸시리즈 Arctis Nova 5 vs 로지텍 G PRO X 2 vs 커세어 HS80</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/gaming-headset-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/gaming-headset-best3/</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
+      <category>가전·IT</category>
+      <description>게이밍 헤드셋은 위치감(서라운드), 마이크 품질, 착용감, 소프트웨어에서 갈린다. Arctis Nova 5(2.4G+BT 동시), G PRO X 2(50mm 그래핀), HS80 RGB 무선(Dolby Atmos)을 연결성·배터리 기준으로 비교.</description>
     </item>
     <item>
       <title>2026 가습기 구매 체크리스트 — 가열식·초음파식·복합식·자연기화식 비교</title>
@@ -88,12 +120,36 @@
       <description>가습기는 &#x27;비싼 게 답&#x27;이 아니라 방식이 답이다. 네 가지 방식의 위생·전기요금·소음 차이와 가습량(ml/h)·세척 구조 체크 순서, 실제 제품 2종 가격 비교.</description>
     </item>
     <item>
+      <title>프린터 추천 TOP 3 — 삼성 SL-J1680 vs SL-J1780W vs 캐논 G2910, 카트리지와 무한잉크에서 갈린다</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/printer-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/printer-best3/</guid>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0900</pubDate>
+      <category>가전·IT</category>
+      <description>집에서 쓰는 프린터는 출력 빈도로 갈린다. 한 달 몇 장이면 5만 원대 카트리지형, 매일 뽑으면 무한잉크형. 삼성 SL-J1680·SL-J1780W·캐논 G2910을 유지비·무선·기능 기준으로 비교.</description>
+    </item>
+    <item>
+      <title>공기청정기 추천 TOP 3 — 위닉스 제로S vs LG 퓨리케어 360 vs 삼성 블루스카이 3100</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/air-purifier-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/air-purifier-best3/</guid>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 +0900</pubDate>
+      <category>가전·IT</category>
+      <description>공기청정기는 사용 면적을 실제 공간의 1.5배로 잡고, CA 인증·H13 필터·필터값을 보면 정리된다. 10만 원대 위닉스 제로S부터 LG 퓨리케어 360, 삼성 블루스카이 3100까지 방·거실 기준으로 비교.</description>
+    </item>
+    <item>
       <title>싱글·듀얼 모니터암 총정리 — 27인치·32인치 사기 전 체크리스트</title>
       <link>https://dcpick-review.github.io/Dcpick/posts/monitor-arm-guide/</link>
       <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/monitor-arm-guide/</guid>
       <pubDate>Sat, 14 Nov 2026 00:00:00 +0900</pubDate>
       <category>가전·IT</category>
       <description>모니터암은 &#x27;인치 지원&#x27;만 보고 사면 실패한다. 베사홀·모니터 무게·책상 두께·설치 개수까지 확인 순서와, 2만 원대·3만 원대 실제 제품 비교.</description>
+    </item>
+    <item>
+      <title>게이밍 의자 추천 TOP 3 — 제닉스 vs 시디즈, 메쉬와 가죽에서 갈린다</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/gaming-chair-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/gaming-chair-best3/</guid>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0900</pubDate>
+      <category>가구·데스크</category>
+      <description>게이밍 의자는 메쉬·가죽·하이브리드 소재, 쿠션 강도, 리클라인 각도에서 갈린다. 제닉스 ARENA PRIME 메쉬, 시디즈 아이블, 제닉스 ARENA-X ZERO를 여름 통풍·허리 지지·리클라이닝 기준으로 비교.</description>
     </item>
     <item>
       <title>책상 1400 vs 1600 고르는 법 — 일반책상·모션데스크 추천</title>
