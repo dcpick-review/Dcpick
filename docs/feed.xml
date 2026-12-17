@@ -5,7 +5,7 @@
     <link>https://dcpick-review.github.io/Dcpick/</link>
     <description>디시인사이드 갤러리와 커뮤니티에 올라온 실사용 후기를 읽고, 살 만한 물건만 골라 정리하는 구매 가이드. 광고 글은 빼고 실제 사용자 말만 남겼습니다.</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 17 Dec 2026 17:50:22 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 17:54:49 +0900</lastBuildDate>
     <atom:link href="https://dcpick-review.github.io/Dcpick/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>푸쉬업바 추천 TOP 3 — 멜킨 vs 핏에이블 스틸 vs 나이키, 고정형·회전형에서 갈린다</title>
@@ -48,6 +48,22 @@
       <description>거북목·일자목엔 딱딱한 고정형 베개가 오히려 독이다. 템퍼 오리지널·에르고 플러스(구 밀레니엄)·2만 원대 메모리폼을 높이와 자는 자세 기준으로 비교.</description>
     </item>
     <item>
+      <title>게이밍 모니터 추천 TOP 3 — 오디세이 G5 vs LG QHD 울트라기어 vs 한성 TFG32Q14F</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/gaming-monitor-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/gaming-monitor-best3/</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0900</pubDate>
+      <category>가전·IT</category>
+      <description>게이밍 모니터는 주사율(144Hz 이상), 해상도(FHD·QHD), 응답속도(1ms), 커브드 여부, AS에서 갈린다. 오디세이 G5·LG QHD 울트라기어·한성 TFG32Q14F를 32인치 QHD 165Hz 기준으로 비교.</description>
+    </item>
+    <item>
+      <title>캐리어 추천 TOP 3 — 쌤소나이트 ENWRAP vs 보튼 CL15 vs 앙뜨레 HA9130</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/carrier-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/carrier-best3/</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0900</pubDate>
+      <category>생활·자취</category>
+      <description>여행용 캐리어는 내구성(하드쉘·지퍼형), 바퀴 품질, 무게, TSA 잠금, 확장 여부에서 갈린다. 쌤소나이트 ENWRAP, 보튼 CL15, 앙뜨레 HA9130을 브랜드·가성비·확장 기능 기준으로 비교.</description>
+    </item>
+    <item>
       <title>등산화 추천 티어표 — 캠프라인·호카·K2, 입문이 갈리는 지점은 접지력이다</title>
       <link>https://dcpick-review.github.io/Dcpick/posts/hiking-boots-tier-guide/</link>
       <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/hiking-boots-tier-guide/</guid>
@@ -56,12 +72,52 @@
       <description>등산화는 브랜드보다 &#x27;어떤 산을 어떻게 오르는지&#x27;로 갈린다. 캠프라인(접지)·호카(쿠션)·K2(이월 가성비)를 기준으로 티어를 나누고, 브랜드별 성격과 입문자가 걸리는 함정을 정리.</description>
     </item>
     <item>
+      <title>비데 추천 TOP 3 — 이누스 IN-1200T+ vs 노비타 BD-N441H vs VOVO TCB-8100N</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/bidet-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/bidet-best3/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0900</pubDate>
+      <category>생활·자취</category>
+      <description>비데는 렌탈과 구매, 직수와 저탕식, 노즐 재질, 방수 등급에서 갈린다. 10만 원대 이누스, 풀스테인리스 노즐 노비타, 자동 물내림 VOVO를 방수·위생·편의 기능 기준으로 비교.</description>
+    </item>
+    <item>
+      <title>오븐 추천 TOP 3 — 위즈웰 GL-42 vs 마이디어 35L vs 홈플래닛 32L</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/oven-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/oven-best3/</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0900</pubDate>
+      <category>생활·자취</category>
+      <description>오븐은 용량(32·35·40L)과 컨벡션 유무, 온도 편차, 설치 공간에서 갈린다. 위즈웰 GL-42, 마이디어 PT3540, 홈플래닛 32L을 베이킹 진지도와 자취 용도 기준으로 비교.</description>
+    </item>
+    <item>
+      <title>책장 추천 — IKEA 빌리 vs 칼락스, 슬림 확장과 큐브 수납에서 갈린다</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/bookshelf-best2/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/bookshelf-best2/</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0900</pubDate>
+      <category>가구·데스크</category>
+      <description>책장은 타입(일반·전면·큐브), 크기(80·120·150cm), E0 등급 소재, 선반 조절, 조립 방식에서 갈린다. 원룸 확장용 IKEA 빌리와 책·소품 혼합 수납용 칼락스를 크기·수납력·조립 기준으로 비교.</description>
+    </item>
+    <item>
       <title>프로틴 단백질보충제 추천 BEST 3 — 골드 스탠다드 vs ISO100 vs 컴배트, 결국 100g당 단가다</title>
       <link>https://dcpick-review.github.io/Dcpick/posts/protein-wpi-best3/</link>
       <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/protein-wpi-best3/</guid>
       <pubDate>Sun, 22 Nov 2026 00:00:00 +0900</pubDate>
       <category>헬스·식단</category>
       <description>프로틴은 맛보다 100g당 단가와 유당 여부에서 먼저 갈린다. 골드 스탠다드·ISO100·컴배트를 중량·단백질·단가로 계산해 비교하고, 5lb 대용량이 유리한 구간까지 정리.</description>
+    </item>
+    <item>
+      <title>에어컨 추천 TOP 3 — 파세코 창문형 vs 이동식 vs LG 휘센 벽걸이</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/air-conditioner-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/air-conditioner-best3/</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0900</pubDate>
+      <category>가전·IT</category>
+      <description>에어컨은 타입(창문형·벽걸이·스탠드·이동식)과 냉방 능력(6~10평·10~15평), 인버터 여부, 효율 등급에서 갈린다. 파세코 창문형·이동식·LG 휘센 벽걸이 6평을 설치 조건 기준으로 비교.</description>
+    </item>
+    <item>
+      <title>헤어드라이기 추천 TOP 3 — 예스뷰티 vs 유닉스 2000W vs JMW 에어비 BLDC</title>
+      <link>https://dcpick-review.github.io/Dcpick/posts/hair-dryer-best3/</link>
+      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/hair-dryer-best3/</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0900</pubDate>
+      <category>생활·자취</category>
+      <description>헤어드라이기는 모터(일반 AC/DC vs BLDC), 출력(1200~2000W), 무게(400g·500g), 온도 조절에서 갈린다. 3만 원대 예스뷰티부터 2000W 유닉스, 400g대 JMW 에어비 BLDC까지 예산별로 비교.</description>
     </item>
     <item>
       <title>QCY 이어폰 추천 BEST 3 — T13 ANC vs 멜로버즈 HT05 vs HT08, 뭐가 다른가</title>
@@ -110,54 +166,6 @@
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
       <category>가전·IT</category>
       <description>게이밍 헤드셋은 위치감(서라운드), 마이크 품질, 착용감, 소프트웨어에서 갈린다. Arctis Nova 5(2.4G+BT 동시), G PRO X 2(50mm 그래핀), HS80 RGB 무선(Dolby Atmos)을 연결성·배터리 기준으로 비교.</description>
-    </item>
-    <item>
-      <title>2026 가습기 구매 체크리스트 — 가열식·초음파식·복합식·자연기화식 비교</title>
-      <link>https://dcpick-review.github.io/Dcpick/posts/humidifier-buying-checklist/</link>
-      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/humidifier-buying-checklist/</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-      <category>생활·자취</category>
-      <description>가습기는 &#x27;비싼 게 답&#x27;이 아니라 방식이 답이다. 네 가지 방식의 위생·전기요금·소음 차이와 가습량(ml/h)·세척 구조 체크 순서, 실제 제품 2종 가격 비교.</description>
-    </item>
-    <item>
-      <title>프린터 추천 TOP 3 — 삼성 SL-J1680 vs SL-J1780W vs 캐논 G2910, 카트리지와 무한잉크에서 갈린다</title>
-      <link>https://dcpick-review.github.io/Dcpick/posts/printer-best3/</link>
-      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/printer-best3/</guid>
-      <pubDate>Sun, 15 Nov 2026 00:00:00 +0900</pubDate>
-      <category>가전·IT</category>
-      <description>집에서 쓰는 프린터는 출력 빈도로 갈린다. 한 달 몇 장이면 5만 원대 카트리지형, 매일 뽑으면 무한잉크형. 삼성 SL-J1680·SL-J1780W·캐논 G2910을 유지비·무선·기능 기준으로 비교.</description>
-    </item>
-    <item>
-      <title>공기청정기 추천 TOP 3 — 위닉스 제로S vs LG 퓨리케어 360 vs 삼성 블루스카이 3100</title>
-      <link>https://dcpick-review.github.io/Dcpick/posts/air-purifier-best3/</link>
-      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/air-purifier-best3/</guid>
-      <pubDate>Sat, 14 Nov 2026 00:00:00 +0900</pubDate>
-      <category>가전·IT</category>
-      <description>공기청정기는 사용 면적을 실제 공간의 1.5배로 잡고, CA 인증·H13 필터·필터값을 보면 정리된다. 10만 원대 위닉스 제로S부터 LG 퓨리케어 360, 삼성 블루스카이 3100까지 방·거실 기준으로 비교.</description>
-    </item>
-    <item>
-      <title>싱글·듀얼 모니터암 총정리 — 27인치·32인치 사기 전 체크리스트</title>
-      <link>https://dcpick-review.github.io/Dcpick/posts/monitor-arm-guide/</link>
-      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/monitor-arm-guide/</guid>
-      <pubDate>Sat, 14 Nov 2026 00:00:00 +0900</pubDate>
-      <category>가전·IT</category>
-      <description>모니터암은 &#x27;인치 지원&#x27;만 보고 사면 실패한다. 베사홀·모니터 무게·책상 두께·설치 개수까지 확인 순서와, 2만 원대·3만 원대 실제 제품 비교.</description>
-    </item>
-    <item>
-      <title>게이밍 의자 추천 TOP 3 — 제닉스 vs 시디즈, 메쉬와 가죽에서 갈린다</title>
-      <link>https://dcpick-review.github.io/Dcpick/posts/gaming-chair-best3/</link>
-      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/gaming-chair-best3/</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0900</pubDate>
-      <category>가구·데스크</category>
-      <description>게이밍 의자는 메쉬·가죽·하이브리드 소재, 쿠션 강도, 리클라인 각도에서 갈린다. 제닉스 ARENA PRIME 메쉬, 시디즈 아이블, 제닉스 ARENA-X ZERO를 여름 통풍·허리 지지·리클라이닝 기준으로 비교.</description>
-    </item>
-    <item>
-      <title>책상 1400 vs 1600 고르는 법 — 일반책상·모션데스크 추천</title>
-      <link>https://dcpick-review.github.io/Dcpick/posts/desk-1400-vs-1600/</link>
-      <guid isPermaLink="true">https://dcpick-review.github.io/Dcpick/posts/desk-1400-vs-1600/</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0900</pubDate>
-      <category>가구·데스크</category>
-      <description>침대·옷장이 같이 있는 방이면 1400, 모니터 옆에 노트북과 교재까지 펼친다면 1600. 사이즈 판단 기준부터 일반책상·전동 모션데스크 실제 판매가 비교까지 한 번에.</description>
     </item>
   </channel>
 </rss>
